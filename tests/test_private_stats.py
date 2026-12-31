@@ -377,6 +377,6 @@ def test_all_locales_have_complete_map_credits_and_matching_mobile_rows(lang):
         assert home.count(f'data-credit="{key}"') == 2
     assert 'data-credit="analytics"' not in home
     credit_html = client.get(prefix + "/credits").text
-    assert credit_html.count("<article id=") == 52
+    assert credit_html.count("<article id=") == 56
     assert translations["credits_page"]["intro"] in credit_html
     assert "None" not in credit_html

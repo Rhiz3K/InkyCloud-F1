@@ -1,6 +1,6 @@
 # Open circuit artwork
 
-Calendars render from 26 reviewed Jules Roy outlines and 26 individually reviewed
+Calendars render from 28 reviewed Jules Roy outlines and 28 individually reviewed
 Wikimedia Commons alternatives. Defaults: `relief` / `all` / `jules`. A new calendar
 configuration selects Spectra 6 for all four chromatic accents. Existing `/calendar.bmp`
 URLs retain their one-bit hardware default; use `display=spectra6` for all six colours.
@@ -61,11 +61,13 @@ before intersection with the display's supported colours.
 ## Reproducible sources
 
 `artwork/open-tracks/catalog-source.json` contains reviewed selections, with archived
-original SVGs and manifests beside it. Jules Roy is pinned to commit
-`9c93759b076d1b87eac265a009b21b399253220a` under CC BY 4.0. Commons contains 14 CC0,
-nine CC BY-SA 4.0 and three CC BY-SA 3.0 outlines. Marina Bay retains Cherkash and
-the underlying Sentoan attribution. Our adaptation of CC0 outlines is offered under
-CC BY 4.0; ShareAlike artwork retains its required licence.
+original SVGs and manifests beside it. Jules Roy's CC BY 4.0 outlines are pinned to
+`9c93759b076d1b87eac265a009b21b399253220a`, with Portimão and Istanbul Park pinned
+to `42a6238895bdc12c35eb3ad47bfe343de26428c3`. Commons contains 14 CC0,
+10 CC BY-SA 4.0 and four CC BY-SA 3.0 outlines. The Commons files for Portimão
+and Marina Bay retain underlying author attribution. Portimão joins the three
+sector strokes from the source SVG to form the closed route. Our adaptation of
+CC0 outlines is offered under CC BY 4.0; ShareAlike artwork retains its required licence.
 
 ```bash
 uv run scripts/build_track_catalog.py
@@ -93,7 +95,7 @@ choices render on the existing worker pool. Old generated calendar metadata is r
 Increment `ARTWORK_VERSION` when changing drawing/fit/palette behaviour; source changes
 invalidate it automatically.
 
-Tests rasterise outside the viewport for all 936 circuit/source/style combinations,
+Tests rasterise outside the viewport for all 1,008 circuit/source/style combinations,
 compare fitting to an independent angle oracle and verify all 1,152
 style/accent/hardware combinations. They also cover API validation, attribution,
 ETags and independent calendar/preview selections.

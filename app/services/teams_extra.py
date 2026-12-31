@@ -78,9 +78,10 @@ _CODES = dict(
     zip(
         "albert_park shanghai suzuka bahrain jeddah miami villeneuve monaco catalunya "
         "red_bull_ring silverstone spa hungaroring zandvoort monza madring baku sepang "
-        "marina_bay americas rodriguez interlagos las_vegas losail yas_marina imola".split(),
+        "marina_bay americas rodriguez interlagos las_vegas losail yas_marina imola "
+        "portimao istanbul".split(),
         "AUS CHN JPN BHR KSA MIA CAN MON BAR AUT GBR BEL HUN NED ITA MAD AZE MAL SIN "
-        "USA MEX BRA LVG QAT ABU IMO".split(),
+        "USA MEX BRA LVG QAT ABU IMO POR TUR".split(),
         strict=True,
     )
 )

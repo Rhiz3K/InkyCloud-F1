@@ -23,7 +23,7 @@ def test_circuit_assets_have_separate_licenses_and_provenance():
             f"SPDX-License-Identifier: {license_id}"
             in path.with_suffix(".json.license").read_text()
         )
-    assert len(records["jolpica"]) == 26
+    assert len(records["jolpica"]) == 28
     assert records["jolpica"].keys() == records["wikipedia"].keys()
     assert (
         "LicenseRef-Legacy-Circuit-Facts-Unverified"
