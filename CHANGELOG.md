@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the bundled data at load instead of being updated, and teams previews are bound to their
   season rather than to the current race.
 
+### Fixed
+
+- Freeze the clock in the local backup publication test so its fixtures never expire.
+
 ## [1.4.0] - 2026-11-28
 
 ### Added
