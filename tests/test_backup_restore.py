@@ -427,7 +427,14 @@ def test_failed_local_publication_cleans_its_reservation(data_dir, monkeypatch, 
 def test_publication_without_hard_links_never_exposes_an_empty_backup(data_dir, monkeypatch):
     directory = _local_dir(data_dir)
     name = "f1_backup_2026-11-26_10-00-00.db"
-    monkeypatch.setattr(backup, "generate_backup_filename", lambda: name)
+    frozen = datetime(2026, 11, 26, 10, 0, 0, tzinfo=timezone.utc)
+
+    class _Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return frozen
+
+    monkeypatch.setattr(backup, "datetime", _Frozen)
     monkeypatch.setattr(backup.os, "link", MagicMock(side_effect=OSError(errno.ENOTSUP, "link")))
     replace = backup.os.replace
 

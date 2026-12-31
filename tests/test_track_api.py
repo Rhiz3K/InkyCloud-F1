@@ -59,7 +59,7 @@ def test_catalog_metadata_and_openapi_share_all_public_choices(artwork_app):
     catalog = client.get("/api/tracks?lang=cs").json()
     assert catalog["defaults"] == {"style": "relief", "source": "jules", "accent": "all"}
     assert [len(catalog[key]) for key in ("tracks", "styles", "sources", "accents")] == [
-        26,
+        28,
         18,
         2,
         16,
@@ -272,13 +272,18 @@ def test_credits_redirect_rejects_arbitrary_query_destinations(artwork_app, lang
 
 
 def test_credits_and_configuration_work_without_hover_or_javascript(artwork_app):
-    """All 52 authorship anchors and controls are present in server-rendered HTML."""
+    """All 56 authorship anchors and controls are present in server-rendered HTML."""
     client = TestClient(artwork_app)
     response = client.get("/cs/credits")
     assert response.status_code == 200
     assert 'id="marina_bay-commons"' in response.text
     assert "Sentoan" in response.text and "ROY Jules" in response.text
-    assert response.text.count("Metadata a kontrolní součet originálu") == 52
+    assert response.text.count("Metadata a kontrolní součet originálu") == 56
+    for circuit_id in ("portimao", "istanbul"):
+        for source in TrackSource:
+            assert f'id="{circuit_id}-{source}"' in response.text
+    assert "Algarve International Circuit (oldid 1394089284)" in response.text
+    assert "Istanbul Park (oldid 1386100226)" in response.text
     assert client.get("/credits").status_code == 200
     assert client.head("/credits").content == b""
     assert client.get("/en/credits", follow_redirects=False).headers["location"] == "/credits"
