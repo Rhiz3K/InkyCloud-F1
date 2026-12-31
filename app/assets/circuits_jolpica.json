@@ -1850,5 +1850,155 @@
         }
       }
     }
+  },
+  "portimao": {
+    "first_grand_prix": "2020",
+    "number_of_laps": 66,
+    "historical": {
+      "season": 2021,
+      "updated_at": "2026-12-31",
+      "qualifying": [
+        {
+          "pos": 1,
+          "code": "BOT",
+          "name": "Bottas",
+          "team": "Mercedes",
+          "time": "1:18.348"
+        },
+        {
+          "pos": 2,
+          "code": "HAM",
+          "name": "Hamilton",
+          "team": "Mercedes",
+          "time": "1:18.355"
+        },
+        {
+          "pos": 3,
+          "code": "VER",
+          "name": "Verstappen",
+          "team": "Red Bull",
+          "time": "1:18.746"
+        }
+      ],
+      "race": [
+        {
+          "pos": 1,
+          "code": "HAM",
+          "name": "Hamilton",
+          "team": "Mercedes",
+          "time": "1:34:31.421"
+        },
+        {
+          "pos": 2,
+          "code": "VER",
+          "name": "Verstappen",
+          "team": "Red Bull",
+          "time": "+29.148"
+        },
+        {
+          "pos": 3,
+          "code": "BOT",
+          "name": "Bottas",
+          "team": "Mercedes",
+          "time": "+33.530"
+        }
+      ]
+    },
+    "_provenance": {
+      "source": "https://api.jolpi.ca/ergast/f1/",
+      "author": "Jolpica-F1 / Ergast contributors",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "terms": "https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md",
+      "changes": "Selected fields; historical podium tables from the Jolpica refresher; first Grand Prix season and planned lap count derived by scripts/fetch_circuits.py",
+      "scope": "historical, first_grand_prix, number_of_laps",
+      "fields": {
+        "first_grand_prix": {
+          "source": "https://api.jolpi.ca/ergast/f1/circuits/portimao/results/1.json?limit=1",
+          "method": "season of the first race with a classified winner at this circuit in Jolpica",
+          "retrieved_on": "2026-12-31"
+        },
+        "number_of_laps": {
+          "source": "https://api.jolpi.ca/ergast/f1/circuits/portimao/results/1.json?limit=5&offset=0",
+          "method": "most frequent winner lap count over the last 5 races at this circuit (tie: highest); planned distance, not shortened races",
+          "retrieved_on": "2026-12-31"
+        }
+      }
+    }
+  },
+  "istanbul": {
+    "first_grand_prix": "2005",
+    "number_of_laps": 58,
+    "historical": {
+      "season": 2021,
+      "updated_at": "2026-12-31",
+      "qualifying": [
+        {
+          "pos": 1,
+          "code": "HAM",
+          "name": "Hamilton",
+          "team": "Mercedes",
+          "time": "1:22.868"
+        },
+        {
+          "pos": 2,
+          "code": "BOT",
+          "name": "Bottas",
+          "team": "Mercedes",
+          "time": "1:22.998"
+        },
+        {
+          "pos": 3,
+          "code": "VER",
+          "name": "Verstappen",
+          "team": "Red Bull",
+          "time": "1:23.196"
+        }
+      ],
+      "race": [
+        {
+          "pos": 1,
+          "code": "BOT",
+          "name": "Bottas",
+          "team": "Mercedes",
+          "time": "1:31:04.103"
+        },
+        {
+          "pos": 2,
+          "code": "VER",
+          "name": "Verstappen",
+          "team": "Red Bull",
+          "time": "+14.584"
+        },
+        {
+          "pos": 3,
+          "code": "PER",
+          "name": "Pérez",
+          "team": "Red Bull",
+          "time": "+33.471"
+        }
+      ]
+    },
+    "_provenance": {
+      "source": "https://api.jolpi.ca/ergast/f1/",
+      "author": "Jolpica-F1 / Ergast contributors",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "terms": "https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md",
+      "changes": "Selected fields; historical podium tables from the Jolpica refresher; first Grand Prix season and planned lap count derived by scripts/fetch_circuits.py",
+      "scope": "historical, first_grand_prix, number_of_laps",
+      "fields": {
+        "first_grand_prix": {
+          "source": "https://api.jolpi.ca/ergast/f1/circuits/istanbul/results/1.json?limit=1",
+          "method": "season of the first race with a classified winner at this circuit in Jolpica",
+          "retrieved_on": "2026-12-31"
+        },
+        "number_of_laps": {
+          "source": "https://api.jolpi.ca/ergast/f1/circuits/istanbul/results/1.json?limit=5&offset=4",
+          "method": "most frequent winner lap count over the last 5 races at this circuit (tie: highest); planned distance, not shortened races",
+          "retrieved_on": "2026-12-31"
+        }
+      }
+    }
   }
 }

@@ -104,7 +104,7 @@ runs:
         assert (ASSETS_DIR / 'licenses' / 'THIRD_PARTY_NOTICES.txt').is_file()
         assert 'mono' in asset_preprocessing.PREPROCESS_PALETTES
         assert scheduler_maintenance.refresh_historical_results.__module__ == 'app.services.scheduler_maintenance'
-        assert len(load_track_catalog()['geometries']) == 52
+        assert len(load_track_catalog()['geometries']) == 56
         assert (ASSETS_DIR / 'track_art' / 'JULES-LICENSE.txt').is_file()
         for source in TrackSource:
             data = render_track_png('albert_park', TrackOptions(source=source), 'spectra6',

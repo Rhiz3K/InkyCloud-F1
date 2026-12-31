@@ -81,7 +81,7 @@ Every parameter with examples and details: **[URL parameters](docs/parameters.md
 - **Optional Weather Overlay** — Current, race-day forecast, and historical race-time weather on the calendar screen
 - **Historical Results** — Previous year's podium for each circuit
 - **Track Info** — Licensed circuit map plus circuit length and lap record (Wikipedia, CC BY-SA 4.0) and first Grand Prix and planned lap count (Jolpica, CC BY-NC-SA 4.0) where available; the two datasets are stored separately and combined only when rendering
-- **Circuit artwork** — 18 styles, all 16 accent combinations and reviewed Jules Roy / Wikimedia Commons outlines for all 26 circuits in all four display palettes, without F1 raster fallbacks; defaults are isometric relief, all four accents and Jules Roy ([artwork API and licences](TRACK_ARTWORK.md))
+- **Circuit artwork** — 18 styles, all 16 accent combinations and reviewed Jules Roy / Wikimedia Commons outlines for all 28 circuits in all four display palettes, without F1 raster fallbacks; defaults are isometric relief, all four accents and Jules Roy ([artwork API and licences](TRACK_ARTWORK.md))
 - **Image output options** — race weekend mode, weekend weather, Fahrenheit, palette-exact PNG, 180° rotation and an experimental dark theme
 - **One URL for both screens** — `/auto.bmp` switches between calendar and teams for displays that poll a single address
 - **Battery-friendly polling** — `ETag`/`304` revalidation and an `X-Next-Refresh-Seconds` deep-sleep hint

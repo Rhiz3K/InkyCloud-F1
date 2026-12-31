@@ -986,5 +986,81 @@
         }
       }
     }
+  },
+  "portimao": {
+    "circuit_length": "4.653km",
+    "fastest_lap_time": "1:18.750",
+    "fastest_lap_driver": "Lewis Hamilton",
+    "fastest_lap_year": "2020",
+    "_provenance": {
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Facts extracted from the article infobox (length_km, record_time, record_driver, record_year); wiki markup removed; length formatted in km",
+      "fields": {
+        "circuit_length": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Algarve_International_Circuit&oldid=1394089284",
+          "title": "Algarve International Circuit",
+          "revid": 1394089284,
+          "retrieved_on": "2026-12-31"
+        },
+        "fastest_lap_time": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Algarve_International_Circuit&oldid=1394089284",
+          "title": "Algarve International Circuit",
+          "revid": 1394089284,
+          "retrieved_on": "2026-12-31"
+        },
+        "fastest_lap_driver": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Algarve_International_Circuit&oldid=1394089284",
+          "title": "Algarve International Circuit",
+          "revid": 1394089284,
+          "retrieved_on": "2026-12-31"
+        },
+        "fastest_lap_year": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Algarve_International_Circuit&oldid=1394089284",
+          "title": "Algarve International Circuit",
+          "revid": 1394089284,
+          "retrieved_on": "2026-12-31"
+        }
+      }
+    }
+  },
+  "istanbul": {
+    "circuit_length": "5.338km",
+    "fastest_lap_time": "1:24.770",
+    "fastest_lap_driver": "Juan Pablo Montoya",
+    "fastest_lap_year": "2005",
+    "_provenance": {
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Facts extracted from the article infobox (length_km, record_time, record_driver, record_year); wiki markup removed; length formatted in km",
+      "fields": {
+        "circuit_length": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Istanbul_Park&oldid=1386100226",
+          "title": "Istanbul Park",
+          "revid": 1386100226,
+          "retrieved_on": "2026-12-31"
+        },
+        "fastest_lap_time": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Istanbul_Park&oldid=1386100226",
+          "title": "Istanbul Park",
+          "revid": 1386100226,
+          "retrieved_on": "2026-12-31"
+        },
+        "fastest_lap_driver": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Istanbul_Park&oldid=1386100226",
+          "title": "Istanbul Park",
+          "revid": 1386100226,
+          "retrieved_on": "2026-12-31"
+        },
+        "fastest_lap_year": {
+          "source": "https://en.wikipedia.org/w/index.php?title=Istanbul_Park&oldid=1386100226",
+          "title": "Istanbul Park",
+          "revid": 1386100226,
+          "retrieved_on": "2026-12-31"
+        }
+      }
+    }
   }
 }

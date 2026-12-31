@@ -1,6 +1,6 @@
 # Display image pipeline
 
-Calendar maps use the [reviewed open vector pipeline](TRACK_ARTWORK.md): 26 circuits,
+Calendar maps use the [reviewed open vector pipeline](TRACK_ARTWORK.md): 28 circuits,
 Jules Roy and Wikimedia Commons sources, automatic fitting and rotation, 18 styles,
 16 accent selections and four device palettes. The default is `relief / all / jules`.
 Maps are drawn at the final panel size. There are no shipped legacy track BMPs.
