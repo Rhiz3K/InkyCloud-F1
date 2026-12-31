@@ -230,6 +230,21 @@ def test_cancelled_and_fallback_codes(monkeypatch):
     assert context.rounds[0].code == "MAL"
 
 
+@pytest.mark.parametrize("circuit_id,code", [("portimao", "POR"), ("istanbul", "TUR")])
+def test_new_circuit_panel_codes(monkeypatch, circuit_id, code):
+    """Derive the teams panel code from the circuit even without a country label."""
+    race = F1Service.get_season_from_static(2026)[0].model_copy(deep=True)
+    race.Circuit.circuitId = circuit_id
+    race.Circuit.Location.country = ""
+    monkeypatch.setattr(
+        F1Service, "get_season_from_static", lambda year: [race] if year == 2026 else []
+    )
+
+    context = build_teams_extra_context(TeamsExtra.TRACK, 2026, now=NOW)
+    assert context is not None
+    assert context.rounds[0].code == code
+
+
 def test_completed_rounds_and_real_colour_flags(ctx, monkeypatch, tmp_path):
     """Render season progress and upcoming colour flags without strikes."""
     first = replace(ctx.rounds[0], done=True, iso2="xx")

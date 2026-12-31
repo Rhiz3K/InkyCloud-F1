@@ -760,5 +760,79 @@
       33.281
     ],
     "layout_id": "commons-sepang"
+  },
+  {
+    "circuit_id": "portimao",
+    "file_title": "File:Autódromo do Algarve F1 Sectors.svg",
+    "page_revision_id": 808871577,
+    "file_timestamp": "2021-05-02T13:36:12Z",
+    "file_sha1": "7bebb10fb2f6755dc610b739de487c864cab632a",
+    "source_file": "sources/commons-all/portimao.svg",
+    "credit": "Derivative of the maps by Gpmat and Sentoan",
+    "source_description": "Formula One layout of the Algarve International Circuit.",
+    "reviewed_selection": true,
+    "author": "GabrielStella",
+    "license": "CC-BY-SA-4.0",
+    "license_label": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_do_Algarve_F1_Sectors.svg",
+    "source_sha256": "e58fff9484bd3194a6a93c7afd41db640d5a63ad49d5b86ab4fc3399df457ef2",
+    "selected_path": "Sector strokes #ff0606, #0ad6ff and #f5ff00",
+    "selected_subpath": 0,
+    "path_kind": "joined-sector-paths",
+    "transform": [
+      1,
+      0,
+      0,
+      1,
+      28.649,
+      -99.655
+    ],
+    "layout_id": "commons-portimao",
+    "attribution_sources": [
+      {
+        "author": "Gpmat",
+        "license": "CC-BY-SA-4.0",
+        "license_label": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_do_Algarve_alt.svg"
+      },
+      {
+        "author": "Sentoan",
+        "license": "CC-BY-3.0",
+        "license_label": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_de_Algarve.svg"
+      }
+    ]
+  },
+  {
+    "circuit_id": "istanbul",
+    "file_title": "File:Istanbul park.svg",
+    "page_revision_id": 692887101,
+    "file_timestamp": "2008-07-31T23:31:26Z",
+    "file_sha1": "7f7fa7f73f57ee60321b49f2f29022b60b2474be",
+    "source_file": "sources/commons-all/istanbul.svg",
+    "credit": "Own work",
+    "source_description": "Grand Prix layout of Istanbul Park.",
+    "reviewed_selection": true,
+    "author": "Will Pittenger",
+    "license": "CC-BY-SA-3.0",
+    "license_label": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Istanbul_park.svg",
+    "source_sha256": "3c350c99aeba811d389a0673f688b5295d1eb5f155b3b743891cae8c8b656f97",
+    "selected_path": "path3833",
+    "selected_subpath": 0,
+    "path_kind": "closed-curve",
+    "transform": [
+      1,
+      0,
+      0,
+      1,
+      230.08598,
+      -34.44989
+    ],
+    "layout_id": "commons-istanbul"
   }
 ]

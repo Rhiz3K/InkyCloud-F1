@@ -49,12 +49,24 @@ CIRCUITS = (
     ("yas_marina", "yas_marina", "Yas Marina Circuit"),
     ("imola", "imola", "Imola Circuit"),
     ("sepang", "sepang", "Sepang International Circuit"),
+    ("portimao", "portimao", "Algarve International Circuit"),
+    ("istanbul", "istanbul", "Istanbul Park"),
 )
 FIELDS = ("circuit_length", "fastest_lap_time", "fastest_lap_driver", "fastest_lap_year")
 USER_AGENT = "InkyCloud-F1-data/1.0 (https://f1.inkycloud.click; privacy@inkycloud.click)"
 LIMIT = 2 * 1024 * 1024
 TOTAL_DEADLINE = 60
 BASE = "https://api.jolpi.ca/ergast/f1"
+JOLPICA_PROVENANCE = {
+    "source": f"{BASE}/",
+    "author": "Jolpica-F1 / Ergast contributors",
+    "license": "CC-BY-NC-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "terms": "https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md",
+    "changes": "Selected fields; historical podium tables from the Jolpica refresher; first Grand "
+    "Prix season and planned lap count derived by scripts/fetch_circuits.py",
+    "scope": "historical, first_grand_prix, number_of_laps",
+}
 METHOD_FIRST = "season of the first race with a classified winner at this circuit in Jolpica"
 METHOD_LAPS = (
     "most frequent winner lap count over the last 5 races at this circuit (tie: highest); "
@@ -439,6 +451,7 @@ def _refresh_jolpica(
         if type(previous) in (int, str) and valid_laps(str(previous)):
             check_jump(cid, "number_of_laps", previous, laps, float)
         provenance = target.setdefault("_provenance", {})
+        provenance.update(JOLPICA_PROVENANCE)
         fields = provenance.setdefault("fields", {})
         for field, output_value, source, method in (
             ("first_grand_prix", season, first_url, METHOD_FIRST),
@@ -450,7 +463,6 @@ def _refresh_jolpica(
                 "method": method,
                 "retrieved_on": today.isoformat(),
             }
-        provenance["scope"] = "historical, first_grand_prix, number_of_laps"
 
 
 def build_outputs(
@@ -470,9 +482,7 @@ def build_outputs(
     for cid, jid, title in CIRCUITS:
         target = jolpica[cid]
         if any(target.get(field) is not None for field in ("first_grand_prix", "number_of_laps")):
-            target.setdefault("_provenance", {})["scope"] = (
-                "historical, first_grand_prix, number_of_laps"
-            )
+            target.setdefault("_provenance", {}).update(JOLPICA_PROVENANCE)
         record = wiki[cid]
         for field in FIELDS:
             record.setdefault(field, None)

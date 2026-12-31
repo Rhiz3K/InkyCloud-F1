@@ -3,12 +3,15 @@
 import json
 import math
 from io import BytesIO
+from itertools import chain
 from xml.etree import ElementTree as ET
 
 import numpy as np
 import pytest
 import resvg_py
 from PIL import Image, ImageColor
+from svgelements import SVG, Close, Matrix, Move
+from svgelements import Path as SvgPath
 
 from app.paths import ASSETS_DIR
 from app.services.f1_service import F1Service
@@ -41,7 +44,7 @@ from app.services.track_renderer import (
     render_track_image,
     render_track_png,
 )
-from scripts.build_track_catalog import OUTPUT, build_catalog, vector_commands
+from scripts.build_track_catalog import OUTPUT, SOURCES, build_catalog, vector_commands
 
 TRACKS = [track["id"] for track in load_track_catalog()["tracks"]]
 
@@ -82,8 +85,8 @@ def test_las_vegas_provider_alias_renders_identical_artwork(source, style, displ
 def test_reviewed_bundle_is_reproducible_and_complete():
     """Changing an original or losing a licence must break the checked-in catalogue build."""
     assert OUTPUT.read_bytes() == build_catalog()
-    assert len(TRACKS) == 26
-    assert len(load_track_catalog()["geometries"]) == 52
+    assert len(TRACKS) == 28
+    assert len(load_track_catalog()["geometries"]) == 56
     assert {frozenset(colors) for colors in ACCENTS.values()} == {
         frozenset(
             color
@@ -103,6 +106,51 @@ def test_reviewed_bundle_is_reproducible_and_complete():
         "source": "jules",
         "accent": "all",
     }
+
+
+@pytest.mark.parametrize(
+    "circuit_id,author,license_id",
+    [("portimao", "GabrielStella", "CC-BY-SA-4.0"), ("istanbul", "Will Pittenger", "CC-BY-SA-3.0")],
+)
+def test_new_circuit_artwork_has_both_source_credits(circuit_id, author, license_id):
+    """Keep both reviewed outlines available even before their races appear in season data."""
+    jules = track_credit(circuit_id, TrackSource.JULES)
+    commons = track_credit(circuit_id, TrackSource.COMMONS)
+    assert jules["author"] == "ROY Jules"
+    assert jules["license"] == "CC-BY-4.0"
+    assert commons["author"] == author
+    assert commons["artwork_license"] == license_id
+    if circuit_id == "portimao":
+        assert [source["author"] for source in commons["attribution_sources"]] == [
+            "Gpmat",
+            "Sentoan",
+        ]
+
+
+def test_portimao_commons_outline_joins_archived_sector_strokes():
+    """Match the original curves in sector order with an allowance for rounded joins."""
+    archived = SVG.parse(SOURCES / "sources/commons-all/portimao.svg")
+    sector_colors = ("#ff0606", "#0ad6ff", "#f5ff00")
+    sectors = {
+        str(element.stroke): element
+        for element in archived.elements()
+        if isinstance(element, SvgPath) and str(element.stroke) in sector_colors
+    }
+    assert sectors.keys() == set(sector_colors)
+    geometry = json.loads((SOURCES / "catalog-source.json").read_text())["geometries"][
+        "portimao:commons"
+    ]
+    outline = (SvgPath(geometry["d"]) * Matrix(*geometry["transform"])).reify()
+    assert isinstance(outline[0], Move)
+    assert isinstance(outline[-1], Close)
+
+    # Allow subpixel differences at the joins of the original 3-unit-wide strokes.
+    tolerance = 0.02
+    source_segments = chain.from_iterable(sectors[color][1:] for color in sector_colors)
+    for index, (original, stored) in enumerate(zip(source_segments, outline[1:-1], strict=True)):
+        for t in (0, 0.25, 0.5, 0.75, 1):
+            assert original.point(t).distance_to(stored.point(t)) <= tolerance, (index, t)
+    assert outline[-1].start.distance_to(outline[-1].end) <= tolerance
 
 
 @pytest.mark.parametrize("circuit_id", TRACKS)

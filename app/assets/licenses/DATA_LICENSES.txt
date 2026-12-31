@@ -38,5 +38,15 @@ at runtime. The former formula1.com-derived circuit facts and their unverified l
 marker have been removed. Missing or invalid values are left empty, not invented.
 The old F1 scraper remains retired. Sporting history continues to refresh from Jolpica.
 
+The bundled `historical` fields for Portimão and Istanbul Park in `circuits_jolpica.json`
+contain 2021 podiums retrieved on 2026-12-31 using the historical refresher with its season
+set to 2021. A normal historical refresh queries the current F1 season and the two previous
+seasons.
+
+- Portimão (`portimao`), [qualifying](https://api.jolpi.ca/ergast/f1/2021/circuits/portimao/qualifying.json?limit=100)
+  and [race](https://api.jolpi.ca/ergast/f1/2021/circuits/portimao/results.json?limit=100).
+- Istanbul Park (`istanbul`), [qualifying](https://api.jolpi.ca/ergast/f1/2021/circuits/istanbul/qualifying.json?limit=100)
+  and [race](https://api.jolpi.ca/ergast/f1/2021/circuits/istanbul/results.json?limit=100).
+
 Old public release assets, Git history and remote caches are separate migration work;
 removing a file from this working tree does not remove copies already distributed.

@@ -95,6 +95,26 @@ def test_year_and_mode():
     assert fc.planned_laps(["101"]) is None
 
 
+@pytest.mark.parametrize(
+    "circuit_id,title",
+    [("portimao", "Algarve International Circuit"), ("istanbul", "Istanbul Park")],
+)
+def test_targeted_refresh_uses_reviewed_sources_for_new_circuits(circuit_id, title):
+    """Fetch the circuit's article and winner history through their reviewed identifiers."""
+    wiki_data, jolpica_data = fc.build_outputs(empty(), empty(), wiki, jolpica, only=[circuit_id])
+    fields = wiki_data[circuit_id]["_provenance"]["fields"]
+    assert {field["title"] for field in fields.values()} == {title}
+    provenance = jolpica_data[circuit_id]["_provenance"]
+    assert provenance["author"] == "Jolpica-F1 / Ergast contributors"
+    assert provenance["license"] == "CC-BY-NC-SA-4.0"
+    assert provenance["source"] == f"{fc.BASE}/"
+    fields = provenance["fields"]
+    base = f"{fc.BASE}/circuits/{circuit_id}/results/1.json"
+    assert fields["first_grand_prix"]["source"] == f"{base}?limit=1"
+    assert fields["number_of_laps"]["source"] == f"{base}?limit=5&offset=5"
+    assert jolpica_data["madring"] == {}
+
+
 def test_outputs_and_preservation(capsys):
     """Preserve historical data and old values when new values fail validation."""
     old = empty()

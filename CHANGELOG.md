@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add Portimão and Istanbul Park with Wikipedia circuit facts, Jolpica debut seasons, planned
+  lap counts and 2021 qualifying and race podiums, plus track artwork from Jules Roy and
+  Wikimedia Commons.
+
 ### Changed
 
 - Split the README into a short overview and separate pages: `docs/parameters.md` (every URL
@@ -18,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ETag` only after a successful draw, the circuit history note says the runtime file is merged
   with the bundled data at load instead of being updated, and teams previews are bound to their
   season rather than to the current race.
+
+### Fixed
+
+- Freeze the clock in the local backup publication test so its fixtures never expire.
 
 ## [1.4.0] - 2026-11-28
 

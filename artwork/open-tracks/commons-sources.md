@@ -28,8 +28,12 @@
 | yas_marina | [2022 F1 CourseLayout Abu Dhabi.svg](https://commons.wikimedia.org/wiki/File:2022_F1_CourseLayout_Abu_Dhabi.svg) | ごひょううべこ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | imola | [2022 F1 CourseLayout Imola.svg](https://commons.wikimedia.org/wiki/File:2022_F1_CourseLayout_Imola.svg) | ごひょううべこ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | sepang | [F1 circuits 2014-2018 - Sepang International Circuit (version 2).svg](https://commons.wikimedia.org/wiki/File:F1_circuits_2014-2018_-_Sepang_International_Circuit_(version_2).svg) | Firkin | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| portimao | [Autódromo do Algarve F1 Sectors.svg](https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_do_Algarve_F1_Sectors.svg) | GabrielStella | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| istanbul | [Istanbul park.svg](https://commons.wikimedia.org/wiki/File:Istanbul_park.svg) | Will Pittenger | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 
 Marina Bay also credits [Sentoan](https://commons.wikimedia.org/wiki/File:Marina_bay_circuit.svg) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+The Portimão route joins the three original sector strokes at their rounded endpoints. Its source credits [Gpmat](https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_do_Algarve_alt.svg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and [Sentoan](https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_de_Algarve.svg) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 Las Vegas uses the selected outer boundary (`path5483`, subpath 0) of the SVG outline; this is recorded as `outline-subpath` in the manifest, not asserted to be a surveyed centerline.
 
