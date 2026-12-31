@@ -572,6 +572,50 @@
         0,
         0
       ]
+    },
+    {
+      "circuit_id": "portimao",
+      "label": "Portimão",
+      "layout_id": "portimao-1",
+      "source_seasons": "2020-2021,2027",
+      "source_file": "sources/all-tracks/portimao-1.svg",
+      "author": "ROY Jules",
+      "license": "CC-BY-4.0",
+      "license_label": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://github.com/julesr0y/f1-circuits-svg/blob/42a6238895bdc12c35eb3ad47bfe343de26428c3/circuits/minimal/black/portimao-1.svg",
+      "source_sha256": "384e9db30f6205a9959481e874fc118ddf3b798718033980434cb998803e95b3",
+      "selected_path": "sole path",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "circuit_id": "istanbul",
+      "label": "Istanbul Park",
+      "layout_id": "istanbul-1",
+      "source_seasons": "2005-2011,2020-2021,2027",
+      "source_file": "sources/all-tracks/istanbul-1.svg",
+      "author": "ROY Jules",
+      "license": "CC-BY-4.0",
+      "license_label": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://github.com/julesr0y/f1-circuits-svg/blob/42a6238895bdc12c35eb3ad47bfe343de26428c3/circuits/minimal/black/istanbul-1.svg",
+      "source_sha256": "b93da7069da9592358adec2f4bad585b965253894975314a5b471de08e97a6ce",
+      "selected_path": "sole path",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
     }
   ],
   "display_reference": {

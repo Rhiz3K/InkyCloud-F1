@@ -82,8 +82,8 @@ def test_las_vegas_provider_alias_renders_identical_artwork(source, style, displ
 def test_reviewed_bundle_is_reproducible_and_complete():
     """Changing an original or losing a licence must break the checked-in catalogue build."""
     assert OUTPUT.read_bytes() == build_catalog()
-    assert len(TRACKS) == 26
-    assert len(load_track_catalog()["geometries"]) == 52
+    assert len(TRACKS) == 28
+    assert len(load_track_catalog()["geometries"]) == 56
     assert {frozenset(colors) for colors in ACCENTS.values()} == {
         frozenset(
             color
@@ -103,6 +103,25 @@ def test_reviewed_bundle_is_reproducible_and_complete():
         "source": "jules",
         "accent": "all",
     }
+
+
+@pytest.mark.parametrize(
+    "circuit_id,author,license_id",
+    [("portimao", "GabrielStella", "CC-BY-SA-4.0"), ("istanbul", "Will Pittenger", "CC-BY-SA-3.0")],
+)
+def test_new_circuit_artwork_has_both_source_credits(circuit_id, author, license_id):
+    """Keep both reviewed outlines available even before their races appear in season data."""
+    jules = track_credit(circuit_id, TrackSource.JULES)
+    commons = track_credit(circuit_id, TrackSource.COMMONS)
+    assert jules["author"] == "ROY Jules"
+    assert jules["license"] == "CC-BY-4.0"
+    assert commons["author"] == author
+    assert commons["artwork_license"] == license_id
+    if circuit_id == "portimao":
+        assert [source["author"] for source in commons["attribution_sources"]] == [
+            "Gpmat",
+            "Sentoan",
+        ]
 
 
 @pytest.mark.parametrize("circuit_id", TRACKS)
